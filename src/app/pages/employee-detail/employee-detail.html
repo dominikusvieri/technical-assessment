@@ -1,1 +1,57 @@
-<p>employee-detail works!</p>
+<div class="container py-4" style="max-width: 600px">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Employee Detail</h5>
+    </div>
+
+    @if (employee) {
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Username</dt>
+          <dd class="col-sm-8">{{ employee.username }}</dd>
+
+          <dt class="col-sm-4">First Name</dt>
+          <dd class="col-sm-8">{{ employee.firstName }}</dd>
+
+          <dt class="col-sm-4">Last Name</dt>
+          <dd class="col-sm-8">{{ employee.lastName }}</dd>
+
+          <dt class="col-sm-4">Email</dt>
+          <dd class="col-sm-8">{{ employee.email }}</dd>
+
+          <dt class="col-sm-4">Birth Date</dt>
+          <dd class="col-sm-8">{{ formattedBirthDate }}</dd>
+
+          <dt class="col-sm-4">Basic Salary</dt>
+          <dd class="col-sm-8 text-success fw-bold">{{ formattedSalary }}</dd>
+
+          <dt class="col-sm-4">Status</dt>
+          <dd class="col-sm-8">
+            <span
+              class="badge"
+              [class.bg-success]="employee.status === 'Active'"
+              [class.bg-warning]="employee.status === 'Probation'"
+              [class.bg-danger]="employee.status === 'Inactive'"
+            >
+              {{ employee.status }}
+            </span>
+          </dd>
+
+          <dt class="col-sm-4">Group</dt>
+          <dd class="col-sm-8">{{ employee.group }}</dd>
+
+          <dt class="col-sm-4">Description</dt>
+          <dd class="col-sm-8">{{ formattedDescription }}</dd>
+        </dl>
+      </div>
+    } @else {
+      <div class="card-body text-danger text-center">
+        <p>Data employee tidak ditemukan.</p>
+      </div>
+    }
+
+    <div class="card-footer text-end bg-white">
+      <button class="btn btn-primary px-4" (click)="onOk()">OK</button>
+    </div>
+  </div>
+</div>

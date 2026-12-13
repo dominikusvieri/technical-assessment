@@ -29,6 +29,11 @@ export const routes: Routes = [
       import('./pages/employee-detail/employee-detail').then((e) => e.EmployeeDetail),
   },
   {
+    path:'employee/edit/:username',
+    canActivate:[AuthGuard],
+    loadComponent:()=> import('./pages/employee-edit/employee-edit').then(e=>e.EmployeeEdit)
+  },
+  {
     path:'**',
     redirectTo:'login'
   }
