@@ -1,1 +1,104 @@
-<p>employee-list works!</p>
+<div class="container-fluid p-4">
+  <h3 class="mb-3">Employee List</h3>
+  @if (toast.show) {
+    <div
+      class="alert"
+      [class.alert-warning]="toast.type === 'warning'"
+      [class.alert-danger]="toast.type === 'danger'"
+    >
+      {{ toast.message }}
+    </div>
+  }
+
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-md-4">
+      <input
+        class="form-control"
+        placeholder="Search username..."
+        [(ngModel)]="searchUsername"
+        (ngModelChange)="page = 1; applyFilter()"
+      />
+    </div>
+    <div class="col-12 col-md-4">
+      <select
+        class="form-select"
+        [(ngModel)]="searchGroup"
+        (ngModelChange)="page = 1; applyFilter()"
+      >
+        <option value="">All Group</option>
+        @for (g of groups; track g) {
+          <option [value]="g">{{ g }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChanged()">
+        <option [ngValue]="5">5 / page</option>
+        <option [ngValue]="10">10 / page</option>
+        <option [ngValue]="25">25 / page</option>
+        <option [ngValue]="50">50 / page</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-2 text-end">
+      <button class="btn btn-primary w-100" (click)="onAddEmployee()">+ Add</button>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle bg-white">
+      <thead class="table-light">
+        <tr>
+          <th role="button" (click)="onSort('username')">Username</th>
+          <th role="button" (click)="onSort('firstName')">First Name</th>
+          <th role="button" (click)="onSort('lastName')">Last Name</th>
+          <th role="button" (click)="onSort('email')">Email</th>
+          <th role="button" (click)="onSort('group')">Group</th>
+          <th role="button" (click)="onSort('status')">Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (emp of paged; track emp.username) {
+          <tr>
+            <td role="button" (click)="onRowClick(emp)">{{ emp.username }}</td>
+            <td>{{ emp.firstName }}</td>
+            <td>{{ emp.lastName }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.group }}</td>
+            <td>{{ emp.status }}</td>
+            <td>
+              <button class="btn btn-sm btn-warning me-1" (click)="onEditEmployee(emp)">
+                Edit
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="onDeleteEmployee(emp)">Delete</button>
+            </td>
+          </tr>
+        }
+        @if (paged.length === 0) {
+          <tr>
+            <td colspan="7" class="text-center py-3">Tidak ada data</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center">
+    <div class="mb-2">Total: {{ filtered.length }} data</div>
+    <nav>
+      <ul class="pagination mb-0">
+        <li class="page-item" [class.disabled]="page === 1">
+          <button class="page-link" (click)="onPageChange(page - 1)">Prev</button>
+        </li>
+        @for (p of pageNumbers; track p) {
+          <li class="page-item" [class.active]="p === page">
+            <button class="page-link" (click)="onPageChange(p)">{{ p }}</button>
+          </li>
+        }
+        <li class="page-item" [class.disabled]="page === totalPages">
+          <button class="page-link" (click)="onPageChange(page + 1)">Next</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>

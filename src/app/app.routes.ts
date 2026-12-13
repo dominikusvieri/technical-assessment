@@ -10,6 +10,7 @@ export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then((e) => e.Login),
+    pathMatch:'full'
   },
   {
     path: 'employee',
@@ -27,4 +28,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/employee-detail/employee-detail').then((e) => e.EmployeeDetail),
   },
+  {
+    path:'**',
+    redirectTo:'login'
+  }
 ];
