@@ -121,7 +121,7 @@ export class EmployeeList implements OnInit {
   }
 
   onEditEmployee(employee:Employee):void{
-    this.showToast(`Edit for ${employee.username}`, 'warning')
+    this.router.navigate(['/employee/edit', employee.username]);
   }
 
   onDeleteEmployee(employee:Employee):void{

@@ -115,6 +115,12 @@ export class EmployeeService {
   findEmployee(username:string):Employee | undefined{
     return this.employee.find(e=> e.username === username)
   }
+  updateEmployee(updatedEmployee: Employee): void {
+    const index = this.employee.findIndex(employee => employee.username === updatedEmployee.username);
+    if (index !== -1) {
+      this.employee[index] = updatedEmployee;
+    }
+  }
 
   getGroups():string[]{
     return[

@@ -1,1 +1,110 @@
-<p>employee-edit works!</p>
+<div class="container py-4" style="max-width: 700px">
+  <h3 class="mb-4">Edit Employee</h3>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="card p-4 shadow-sm">
+    <div class="mb-3">
+      <label class="form-label">Username *</label>
+      <input class="form-control" formControlName="username" readonly />
+    </div>
+
+    <div class="row">
+      <div class="col-md-6 mb-3">
+        <label class="form-label">First Name *</label>
+        <input class="form-control" formControlName="firstName" />
+        @if (invalid('firstName')) {
+          <small class="text-danger">Wajib diisi</small>
+        }
+      </div>
+      <div class="col-md-6 mb-3">
+        <label class="form-label">Last Name *</label>
+        <input class="form-control" formControlName="lastName" />
+        @if (invalid('lastName')) {
+          <small class="text-danger">Wajib diisi</small>
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Email *</label>
+      <input class="form-control" formControlName="email" />
+      @if (invalid('email')) {
+        <small class="text-danger">Email wajib valid</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Birth Date *</label>
+      <input type="date" class="form-control" formControlName="birthDate" [max]="maxDateStr" />
+      @if (invalid('birthDate')) {
+        <small class="text-danger">Wajib diisi</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Basic Salary *</label>
+      <input type="number" class="form-control" formControlName="basicSalary" />
+      @if (invalid('basicSalary')) {
+        <small class="text-danger">Wajib diisi dengan angka</small>
+      }
+    </div>
+
+    <div class="mb-3 position-relative">
+      <label class="form-label">Group *</label>
+      <input
+        class="form-control"
+        placeholder="Ketik untuk mencari group..."
+        [(ngModel)]="groupSearch"
+        [ngModelOptions]="{ standalone: true }"
+        (focus)="showGroupDropdown = true; onGroupSearch()"
+        (input)="onGroupSearch()"
+      />
+      @if (showGroupDropdown) {
+        <div
+          class="border rounded bg-white position-absolute w-100 shadow-sm"
+          style="max-height: 200px; overflow-y: auto; z-index: 1000"
+        >
+          @for (g of filteredGroups; track g) {
+            <div class="p-2" role="button" (click)="selectGroup(g)">{{ g }}</div>
+          }
+          @if (filteredGroups.length === 0) {
+            <div class="p-2 text-muted">Tidak ada group cocok</div>
+          }
+        </div>
+      }
+      @if (invalid('group')) {
+        <small class="text-danger">Group wajib dipilih</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Status *</label>
+      <select class="form-select" formControlName="status">
+        <option value="">-- pilih --</option>
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>Probation</option>
+      </select>
+      @if (invalid('status')) {
+        <small class="text-danger">Wajib dipilih</small>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description (datetime) *</label>
+      <input
+        type="datetime-local"
+        class="form-control"
+        formControlName="description"
+        [max]="maxDateTimeStr"
+      />
+      @if (invalid('description')) {
+        <small class="text-danger">Wajib diisi (tanggal & waktu)</small>
+      }
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn btn-primary">Update</button>
+    </div>
+  </form>
+</div>

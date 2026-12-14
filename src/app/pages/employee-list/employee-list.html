@@ -1,31 +1,23 @@
 <div class="container-fluid p-4">
   <h3 class="mb-3">Employee List</h3>
+
   @if (toast.show) {
-    <div
-      class="alert"
-      [class.alert-warning]="toast.type === 'warning'"
-      [class.alert-danger]="toast.type === 'danger'"
-    >
+    <div class="alert"
+         [class.alert-warning]="toast.type === 'warning'"
+         [class.alert-danger]="toast.type === 'danger'">
       {{ toast.message }}
     </div>
   }
 
   <div class="row g-2 mb-3">
     <div class="col-12 col-md-4">
-      <input
-        class="form-control"
-        placeholder="Search username..."
-        [(ngModel)]="searchUsername"
-        (ngModelChange)="page = 1; applyFilter()"
-      />
+      <input class="form-control" placeholder="Cari username..."
+             [(ngModel)]="searchUsername" (ngModelChange)="page=1; applyFilter()" />
     </div>
     <div class="col-12 col-md-4">
-      <select
-        class="form-select"
-        [(ngModel)]="searchGroup"
-        (ngModelChange)="page = 1; applyFilter()"
-      >
-        <option value="">All Group</option>
+      <select class="form-select" [(ngModel)]="searchGroup"
+              (ngModelChange)="page=1; applyFilter()">
+        <option value="">Semua Group</option>
         @for (g of groups; track g) {
           <option [value]="g">{{ g }}</option>
         }
@@ -59,25 +51,21 @@
       </thead>
       <tbody>
         @for (emp of paged; track emp.username) {
-          <tr>
-            <td role="button" (click)="onRowClick(emp)">{{ emp.username }}</td>
+          <tr role="button" (click)="onRowClick(emp)" style="cursor: pointer;">
+            <td class="text-primary fw-bold">{{ emp.username }}</td>
             <td>{{ emp.firstName }}</td>
             <td>{{ emp.lastName }}</td>
             <td>{{ emp.email }}</td>
             <td>{{ emp.group }}</td>
             <td>{{ emp.status }}</td>
             <td>
-              <button class="btn btn-sm btn-warning me-1" (click)="onEditEmployee(emp)">
-                Edit
-              </button>
-              <button class="btn btn-sm btn-danger" (click)="onDeleteEmployee(emp)">Delete</button>
+              <button class="btn btn-sm btn-warning me-1" (click)="$event.stopPropagation(); onEditEmployee(emp)">Edit</button>
+              <button class="btn btn-sm btn-danger" (click)="$event.stopPropagation(); onDeleteEmployee(emp)">Delete</button>
             </td>
           </tr>
         }
         @if (paged.length === 0) {
-          <tr>
-            <td colspan="7" class="text-center py-3">Tidak ada data</td>
-          </tr>
+          <tr><td colspan="7" class="text-center py-3">Tidak ada data</td></tr>
         }
       </tbody>
     </table>

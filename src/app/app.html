@@ -1,1 +1,7 @@
+@if (auth.isLoggedIn()) {
+  <nav class="navbar navbar-dark bg-dark px-3">
+    <span class="navbar-brand mb-0">Employee Management</span>
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">Logout</button>
+  </nav>
+}
 <router-outlet></router-outlet>
